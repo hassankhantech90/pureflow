@@ -1,16 +1,20 @@
 import { ReactNode } from 'react'
 
+export const inputClasses = 'w-full px-3.5 py-2.5 text-sm rounded-lg border transition-colors focus:outline-none focus:ring-2 focus:ring-[#168BD2] focus:border-transparent border-slate-200 bg-white hover:border-slate-300'
+export const errorInputClasses = 'border-red-400 bg-red-50'
+
 interface FormFieldProps {
   label: string
   id: string
   error?: string
   required?: boolean
   children: ReactNode
+  className?: string
 }
 
-export function FormField({ label, id, error, required, children }: FormFieldProps) {
+export function FormField({ label, id, error, required, children, className = '' }: FormFieldProps) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={id} className="block text-sm font-medium text-[#0B2942] mb-1.5">
         {label} {required && <span className="text-red-500">*</span>}
       </label>

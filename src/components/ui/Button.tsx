@@ -26,7 +26,7 @@ const sizes = {
   lg: 'px-8 py-4 text-base',
 }
 
-export default function Button({
+export function Button({
   children,
   href,
   onClick,
@@ -60,3 +60,5 @@ export default function Button({
     </button>
   )
 }
+
+export default Button

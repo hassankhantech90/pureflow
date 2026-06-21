@@ -1,17 +1,21 @@
 interface SectionHeadingProps {
   label?: string
+  eyebrow?: string
   title: string
   subtitle?: string
   centered?: boolean
+  align?: 'left' | 'center'
   light?: boolean
+  className?: string
 }
 
-export default function SectionHeading({ label, title, subtitle, centered = false, light = false }: SectionHeadingProps) {
+export function SectionHeading({ label, eyebrow, title, subtitle, centered = false, align, light = false, className = '' }: SectionHeadingProps) {
+  const isCentered = centered || align === 'center'
   return (
-    <div className={`max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}>
-      {label && (
+    <div className={`max-w-2xl ${isCentered ? 'mx-auto text-center' : ''} ${className}`}>
+      {(eyebrow || label) && (
         <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#168BD2] mb-3">
-          {label}
+          {eyebrow || label}
         </span>
       )}
       <h2 className={`text-3xl font-bold leading-tight mb-4 ${light ? 'text-white' : 'text-[#0B2942]'}`}>
@@ -25,3 +29,5 @@ export default function SectionHeading({ label, title, subtitle, centered = fals
     </div>
   )
 }
+
+export default SectionHeading
